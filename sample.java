@@ -1,18 +1,25 @@
-import java.util.Scanner;
-
-public class AddNumbers {
+cat << 'EOF' > HelloJenkins.java
+public class HelloJenkins {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        System.out.println("=== Jenkins Freestyle Build Started ===");
 
-        System.out.print("Enter the first number: ");
-        int num1 = scanner.nextInt();
+        String jobName = System.getenv("JOB_NAME");
+        if (jobName != null) {
+            System.out.println("Running Jenkins Job: " + jobName);
+        } else {
+            System.out.println("Running locally.");
+        }
 
-        System.out.print("Enter the second number: ");
-        int num2 = scanner.nextInt();
+        printMessage("Java compilation and execution succeeded.");
+        System.out.println("=== Build Completed Successfully ===");
+    }
 
-        int sum = num1 + num2;
-        System.out.println("The sum is: " + sum);
-
-        scanner.close();
+    public static void printMessage(String message) {
+        System.out.println("Status: " + message);
     }
 }
+EOF
+
+java -version
+javac HelloJenkins.java
+java HelloJenkins
