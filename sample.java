@@ -1,4 +1,4 @@
-cat << 'EOF' > HelloJenkins.java
+
 public class HelloJenkins {
     public static void main(String[] args) {
         System.out.println("=== Jenkins Freestyle Build Started ===");
@@ -18,8 +18,6 @@ public class HelloJenkins {
         System.out.println("Status: " + message);
     }
 }
-EOF
 
-java -version
-javac HelloJenkins.java
-java HelloJenkins
+
+
